@@ -6,7 +6,7 @@
 #   Ubuntu's own .debs: rootfs.tar, debs/, packages.tsv, slices.txt). The image is FROM scratch with that rootfs
 #   alone: no apt, dpkg, bash or curl. Dockerfile and Dockerfile.offline are copies of this file.
 # =====================================================================
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build
 WORKDIR /src
 COPY vendored/caddy-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off
@@ -16,11 +16,11 @@ RUN /caddy version | tee /tmp/caddy.version && grep -Eq '^v2\.11\.9( |$)' /tmp/c
 
 # ---- rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go, the engine's
 # generators/gen_dockerfile.py RS_PROBE_GO): the image has no curl, whose library closure alone costs ~21 medium findings
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build_rs_probe
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332945
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796793827
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 
 # ---- rootfs: the chiselled Ubuntu 24.04 runtime (vendored/chisel, cut by Dockerfile.vendor's chiselcut stage from
@@ -29,7 +29,7 @@ RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # non-root caddy user also where the runtime keeps net.ipv4.ip_unprivileged_port_start at 1024; the file
 # capability travels as the security.capability xattr.
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796332945
+ARG SOURCE_DATE_EPOCH=1796793827
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'caddy:x:999:999::/var/lib/caddy:/bin/sh\n' >> /rootfs/etc/passwd && \
     printf 'caddy:x:999:\n' >> /rootfs/etc/group && \
@@ -51,7 +51,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796332945
+ARG SOURCE_DATE_EPOCH=1796793827
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s \
@@ -66,7 +66,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Caddy"
 LABEL org.opencontainers.image.description="Caddy serves as a modern web server that automatically manages HTTPS certificates for your applications. It simplifies secure traffic routing without requiring complex configuration or external dependencies."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/caddy"
-LABEL org.opencontainers.image.version="v2.11.9-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="v2.11.9-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.revision="0d98caea58f794f88e709b1bef2880996a471bca"
 LABEL readystack.upstream.source="https://github.com/caddyserver/caddy"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/caddy"

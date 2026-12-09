@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fcaddy-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/caddy) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/caddy)](https://hub.docker.com/r/readystack/caddy) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/caddy) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fcaddy-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/caddy) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/caddy)](https://hub.docker.com/r/readystack/caddy)
 
 # Caddy: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/caddy:v2.11.9-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/caddy:v2.11.9-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v2.11.9-CE-ubuntu24.04-r4](https://github.com/readystack-dev/caddy/releases/tag/v2.11.9-CE-ubuntu24.04-r4)
-- Image: [`docker.io/readystack/caddy:v2.11.9-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/caddy/tags), manifest digest `sha256:cf1269287e54962d4db19f610d7de54a8847f396ca53fbf13e637d7e6bcad12b`
+- Release: [v2.11.9-CE-ubuntu24.04-r5](https://github.com/readystack-dev/caddy/releases/tag/v2.11.9-CE-ubuntu24.04-r5)
+- Image: [`docker.io/readystack/caddy:v2.11.9-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/caddy/tags), manifest digest `sha256:49e15bdbf7303588c4e423c9cc4f84a28e9738d82a5b0d59b0a4846baa77c870`
 - Product page: https://readystack.dev/products/caddy
-- Source and build recipe: https://readystack.dev/products/caddy/recipe
-- Build trail: https://readystack.dev/products/caddy/trail/v2.11.9-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=caddy
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A small team runs several web apps on one server. A short Caddyfi
 
 From the upstream project's own description: https://github.com/caddyserver/caddy, https://caddyserver.com/docs/, https://caddyserver.com/docs/automatic-https.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 9 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`caddy`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/caddy.
-
 Caddy is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v2.11.9-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/caddy/releases/tag/v2.11.9-CE-ubuntu24.04-r4): `ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r4.tar.gz` (440.2 MB), SHA-256 `61a31a239cbe8db436e594987d92a3475f09130c18be5233874aaac977dfdaec`.
+From the [v2.11.9-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/caddy/releases/tag/v2.11.9-CE-ubuntu24.04-r5): `ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r5.tar.gz` (440.5 MB), SHA-256 `19b51d89fcfbbadcd31ff73d3d0cefe9dfa64de20c8d8c1a14d768643f96e9e1`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r4.rebuild.json
+  --bundle ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r5.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r4.tar.gz
-cd v2.11.9-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r5.tar.gz
+cd v2.11.9-CE-ubuntu24.04-r5
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

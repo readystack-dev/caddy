@@ -1,15 +1,15 @@
-# Caddy v2.11.9 — ReadyStack release `v2.11.9-CE-ubuntu24.04-r4`
+# Caddy v2.11.9 — ReadyStack release `v2.11.9-CE-ubuntu24.04-r5`
 
-Generated 2026-12-03 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-09 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/caddy:v2.11.9-CE-ubuntu24.04-r4` (linux/amd64). Index digest `sha256:cc26304421c499822df0b6cb538c8c3f133769ab8555d76a354f313c7f79d6ff` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:cf1269287e54962d4db19f610d7de54a8847f396ca53fbf13e637d7e6bcad12b` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/caddy:v2.11.9-CE-ubuntu24.04-r5` (linux/amd64). Index digest `sha256:49e15bdbf7303588c4e423c9cc4f84a28e9738d82a5b0d59b0a4846baa77c870` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:123645279e1dd481382975c62825dc21e75f90f67a6974af261decaeff3c4864` [`TARGET_DIGEST.txt`].
 - **Upstream:** Caddy v2.11.9 built from source at `v2.11.9` of https://github.com/caddyserver/caddy — upstream notes: https://github.com/caddyserver/caddy/releases/tag/v2.11.9 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** none (`FROM scratch`): a chiselled Ubuntu 24.04 runtime, the files Canonical's chisel cut from Ubuntu's own packages (`vendored/chisel/slices.txt`, `vendored/chisel/packages.tsv`); runtime user `caddy`.
 - **Build:** `source-rebuild-go`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `v2.11.9-CE-ubuntu24.04-r3`.
+- **Supersedes:** ReadyStack release `v2.11.9-CE-ubuntu24.04-r4`.
 
 ## What changed in this release
 
@@ -21,18 +21,18 @@ Generated 2026-12-03 from this release's build records and strategy. Statements 
   - `golang.org/x/text` raised from upstream's `v0.42.0` to at least `v0.43.0` (shipped: `v0.43.0`)
   - `google.golang.org/grpc` at least `v1.83.2`: not raised, upstream already pins `v1.83.2` (shipped: `v1.83.2`)
   - `github.com/klauspost/compress` raised from upstream's `v1.20.1` to at least `v1.20.3` (shipped: `v1.20.3`)
-- Caddy v2.11.9 is unchanged from the release this supersedes (v2.11.9-CE-ubuntu24.04-r3); this release rebuilds it. Changes: libssl3t64 moves from 3.0.13-0ubuntu3.16 to 3.0.13-0ubuntu3.18 (USN-9466-1); openssl moves from 3.0.13-0ubuntu3.16 to 3.0.13-0ubuntu3.18 (USN-9466-1). Settings, ports and data volumes are those of v2.11.9-CE-ubuntu24.04-r3: replace the container with this image on the same volumes.
+- Caddy v2.11.9 is unchanged from the release this supersedes (v2.11.9-CE-ubuntu24.04-r4); this release rebuilds it. Changes: libc6 moves from 2.39-0ubuntu8.12 to 2.39-0ubuntu8.13 (UBUNTU-CVE-2026-136270). Settings, ports and data volumes are those of v2.11.9-CE-ubuntu24.04-r4: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-03)
+## Security status at release (measured 2026-12-09)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `caddy` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/caddy:v2.11.9-CE-ubuntu24.04-r4` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/caddy:v2.11.9-CE-ubuntu24.04-r5` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:cf1269287e54962d4db19f610d7de54a8847f396ca53fbf13e637d7e6bcad12b`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:123645279e1dd481382975c62825dc21e75f90f67a6974af261decaeff3c4864`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -42,14 +42,14 @@ Rebuilds offline from this archive to the identical image digest `sha256:cf12692
 
 ## Known issues
 
-- None found (reviewed by held semantic review (Claude) on 2026-12-03).
+- None found (reviewed by held semantic review (Claude) on 2026-12-09).
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/caddy:v2.11.9-CE-ubuntu24.04-r4
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/caddy:v2.11.9-CE-ubuntu24.04-r5
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.
