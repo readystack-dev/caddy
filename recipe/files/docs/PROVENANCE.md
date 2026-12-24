@@ -1,4 +1,4 @@
-# Provenance — Caddy (`v2.11.9-CE-ubuntu24.04-r6`)
+# Provenance — Caddy (`v2.11.9-CE-ubuntu24.04-r7`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1797484971` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1798104166` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/caddy:v2.11.9-CE-ubuntu24.04-r6` — index digest `sha256:478e4ca7e778912eb7d71f9f3e605436a579f72a023a6c497ee811fc4deab2d3` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:fc6b3b4b6c9b963ca0175b2a99716e385ae1427fe163a6cbe86c01f5087aebb5` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/caddy:v2.11.9-CE-ubuntu24.04-r7` — index digest `sha256:daa1b5b113d80d59bb020f6732f0db9d9c4717bdbcefa36ccdd9f14658399749` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:6a5aa8a06a4850b1c3357017f71f289a76f30a9a477a88ec1bcc1cd8569625aa` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/caddy:v2.11.9-CE-ubuntu24.04-r6`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/caddy:v2.11.9-CE-ubuntu24.04-r7`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r6.trail.json`, published beside this archive and signed with the release key (`ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r6.trail.json.sigstore`), and readable at https://readystack.dev/products/caddy/trail/v2.11.9-CE-ubuntu24.04-r6.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r7.trail.json`, published beside this archive and signed with the release key (`ReadyStack-caddy-v2.11.9-CE-ubuntu24.04-r7.trail.json.sigstore`), and readable at https://readystack.dev/products/caddy/trail/v2.11.9-CE-ubuntu24.04-r7.
 
