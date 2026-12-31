@@ -43,7 +43,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1726,
+  "chain_id": 1822,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -115,9 +115,9 @@
     "go_version_required": "1.26.0",
     "ref": "v2.11.9",
     "repo": "https://github.com/caddyserver/caddy",
-    "source_date_epoch": 1798104166,
+    "source_date_epoch": 1798700808,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2.11.9-CE-ubuntu24.04-r7 was cut (2026-12-24T09:22:46Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 0d98caea58f7, dated 2026-11-04T23:05:11Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v2.11.9-CE-ubuntu24.04-r8 was cut (2026-12-31T07:06:48Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 0d98caea58f7, dated 2026-11-04T23:05:11Z (source.commit_epoch)."
   },
   "version": "v2.11.9"
 }

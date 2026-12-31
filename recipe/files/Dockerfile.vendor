@@ -44,7 +44,7 @@ RUN floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}' "$1" 2>"$
     floor golang.org/x/net v0.64.0 && \
     floor golang.org/x/sys v0.49.0 && \
     floor golang.org/x/text v0.43.0 && floor github.com/go-jose/go-jose/v4 v4.1.6 && \
-    floor github.com/klauspost/compress v1.20.3 && \
+    floor github.com/klauspost/compress v1.20.3 && floor go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.24.0 && \
     go mod tidy && \
     held google.golang.org/grpc v1.83.2 && held golang.org/x/crypto v0.58.0 && held golang.org/x/net v0.62.0 && held golang.org/x/sys v0.49.0 && held golang.org/x/text v0.43.0 && held github.com/go-jose/go-jose/v4 v4.1.6 && \
     held github.com/klauspost/compress v1.20.3
